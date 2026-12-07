@@ -29,7 +29,10 @@ PORT = int(os.getenv("PORT", "8101"))
 
 def _service_audience(url: str) -> str:
     parsed = urlparse(url)
-    return f"{parsed.scheme}://{parsed.netloc}"
+    host = parsed.hostname
+    if parsed.port and parsed.port not in (80, 443):
+        return f"{parsed.scheme}://{host}:{parsed.port}"
+    return f"{parsed.scheme}://{host}"
 
 
 def _cloud_run_headers(_ctx=None) -> dict[str, str]:

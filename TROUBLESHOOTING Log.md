@@ -81,3 +81,9 @@ Deployment & Infrastructure Specific Troubleshooting Log — November 20, 2026
 * **Root Cause:** Google Cloud retired `gemini-2.5-flash` on October 20, 2026; its replacements (`gemini-3.5-flash-lite` and `gemini-3.8-flash`) are served via the `global` endpoint rather than single-region `us-central1`.
 * **Fix Applied:** Updated `GOOGLE_CLOUD_LOCATION=global` and `GEMINI_MODEL=gemini-3.5-flash-lite` in `.env`, `.env.example`, and all helper agent defaults.
 * **Verification:** Re-ran `scripts/test_a2a_local.py` and verified live tool-grounded responses from all three A2A agents.
+
+### [Issue 5] GCP IAM Quota Hit During Batch Service Account Provisioning (Phase 4)
+* **Symptom:** Provisioning 6 dedicated least-privilege service accounts in `scripts/setup_iam_and_secrets.sh` failed on the 6th account (`sa-coordinator`) with HTTP `429 RESOURCE_EXHAUSTED` (`Service accounts created per minute per project`, `retryDelay: 60s`).
+* **Root Cause:** GCP enforces a default rate limit of 5 service account creations per minute per project; `set -euo pipefail` halted the script before role bindings ran.
+* **Fix Applied:** Waited past the 60-second retry window, added a 10-second IAM propagation delay before role assignment, and re-ran the idempotent provisioning script.
+* **Verification:** `sa-coordinator` created cleanly and all logging, tracing, Vertex AI, and Secret Manager least-privilege bindings applied without error.

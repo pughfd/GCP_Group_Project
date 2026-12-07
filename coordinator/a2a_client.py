@@ -25,7 +25,10 @@ _CARD_CACHE: dict[str, dict[str, Any]] = {}
 
 def _service_audience(url: str) -> str:
     parsed = urlparse(url)
-    return f"{parsed.scheme}://{parsed.netloc}"
+    host = parsed.hostname
+    if parsed.port and parsed.port not in (80, 443):
+        return f"{parsed.scheme}://{host}:{parsed.port}"
+    return f"{parsed.scheme}://{host}"
 
 
 def _auth_headers(url: str) -> dict[str, str]:
@@ -33,6 +36,10 @@ def _auth_headers(url: str) -> dict[str, str]:
     if url.startswith("https://"):
         token = id_token.fetch_id_token(GoogleAuthRequest(), _service_audience(url))
         headers["Authorization"] = f"Bearer {token}"
+    ctx = TRACE_CTX.get() or {}
+    for k, v in (ctx.get("trace_headers") or {}).items():
+        if v:
+            headers[k] = v
     return headers
 
 
@@ -146,7 +153,7 @@ async def send_a2a_task(agent_name: str, base_url: str, prompt: str) -> dict[str
     # Step 1: Discover Agent Card
     try:
         card = await discover_agent_card(agent_name, base_url)
-        rpc_url = (card.get("url") or base_url).rstrip("/")
+        rpc_url = (card.get("url") or base_url).rstrip("/").replace(":443/", "/").removesuffix(":443")
         # Safety check: if a Cloud Run helper still advertises localhost in its card, route to its configured base_url
         if base_url.startswith("https://") and rpc_url.startswith("http://"):
             rpc_url = base_url

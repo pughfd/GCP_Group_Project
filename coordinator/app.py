@@ -96,6 +96,7 @@ def _log_structured_telemetry(record: dict[str, Any]) -> None:
 async def _run_orchestration(
     req: ChatRequest,
     queue: asyncio.Queue | None = None,
+    trace_headers: dict[str, str] | None = None,
 ) -> dict[str, Any]:
     request_id = f"req-{uuid.uuid4().hex[:8]}"
     t0 = time.perf_counter()
@@ -144,6 +145,7 @@ async def _run_orchestration(
         "hops": hops,
         "queue": queue,
         "timeout_s": req.timeout_s,
+        "trace_headers": trace_headers or {},
     }
     token = TRACE_CTX.set(ctx_payload)
     try:
@@ -251,25 +253,35 @@ async def list_agent_cards() -> JSONResponse:
 
 
 @app.post("/api/chat")
-async def chat_json(req: ChatRequest) -> JSONResponse:
+async def chat_json(req: ChatRequest, request: Request) -> JSONResponse:
     """Non-streaming JSON chat endpoint returning reply + full A2A hop metrics (used for benchmarking)."""
     if not req.message or not req.message.strip():
         raise HTTPException(status_code=400, detail="Field 'message' must be a non-empty string.")
-    result = await _run_orchestration(req, queue=None)
+    trace_hdrs = {
+        k: request.headers[k]
+        for k in ("x-cloud-trace-context", "traceparent")
+        if k in request.headers
+    }
+    result = await _run_orchestration(req, queue=None, trace_headers=trace_hdrs)
     return JSONResponse(result)
 
 
 @app.post("/chat")
-async def chat_sse(req: ChatRequest) -> StreamingResponse:
+async def chat_sse(req: ChatRequest, request: Request) -> StreamingResponse:
     """SSE streaming chat endpoint that pushes real-time A2A & safety status updates."""
     if not req.message or not req.message.strip():
         raise HTTPException(status_code=400, detail="Field 'message' must be a non-empty string.")
 
+    trace_hdrs = {
+        k: request.headers[k]
+        for k in ("x-cloud-trace-context", "traceparent")
+        if k in request.headers
+    }
     queue: asyncio.Queue = asyncio.Queue()
 
     async def worker():
         try:
-            await _run_orchestration(req, queue=queue)
+            await _run_orchestration(req, queue=queue, trace_headers=trace_hdrs)
         finally:
             queue.put_nowait(None)
 
