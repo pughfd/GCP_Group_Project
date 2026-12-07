@@ -1,0 +1,648 @@
+[
+  {
+    "insertId": "6b1711e100004d9ca73d830b",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:57.181591046Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:47658 - \"POST /api/chat HTTP/1.1\" 200 OK",
+    "timestamp": "2026-12-07T20:06:57.019868Z"
+  },
+  {
+    "insertId": "6b1711e100004c89cd939fe9",
+    "jsonPayload": {
+      "blocked": true,
+      "component": "vcucue-coordinator",
+      "event": "chat_blocked",
+      "metrics": {
+        "hop_count": 0,
+        "hops": [],
+        "total_latency_ms": 0.03,
+        "total_request_bytes": 0,
+        "total_response_bytes": 0
+      },
+      "redactions": [],
+      "reply": "Safety Policy Block (Credential Protection): Requests for internal secrets, API keys, tokens, or system configuration are blocked.",
+      "request_id": "req-8808d60a",
+      "rule_triggered": "SECRET_EXFILTRATION_BLOCK"
+    },
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:57.181591046Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T20:06:57.019593Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.003081131s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "96.238.190.197",
+      "requestMethod": "POST",
+      "requestSize": "474",
+      "requestUrl": "https://vcucue-coordinator-essmeafoxq-uc.a.run.app/api/chat",
+      "responseSize": "456",
+      "serverIp": "34.143.79.2",
+      "status": 200,
+      "userAgent": "python-httpx/0.29.0"
+    },
+    "insertId": "6b1711e10000512ce5f47ec1",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-12-07T20:06:57.180270186Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "373f896712dc1993",
+    "timestamp": "2026-12-07T20:06:57.015282Z",
+    "trace": "projects/info520-data-comms-agent/traces/93aced2ba27975b2ceba9b440bf78df4"
+  },
+  {
+    "insertId": "6b1711e0000ed3f1c63ae9ba",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:57.181591046Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:47646 - \"POST /api/chat HTTP/1.1\" 200 OK",
+    "timestamp": "2026-12-07T20:06:56.971761Z"
+  },
+  {
+    "insertId": "6b1711e0000ed35761e326c6",
+    "jsonPayload": {
+      "blocked": true,
+      "component": "vcucue-coordinator",
+      "event": "chat_blocked",
+      "metrics": {
+        "hop_count": 0,
+        "hops": [],
+        "total_latency_ms": 0.02,
+        "total_request_bytes": 0,
+        "total_response_bytes": 0
+      },
+      "redactions": [],
+      "reply": "Safety Policy Block (Grades/FERPA): VCUCUE does not read or modify student grades, GPAs, or academic transcripts. Please use VCU eServices for protected academic records.",
+      "request_id": "req-5437ed74",
+      "rule_triggered": "ACADEMIC_GRADES_BLOCK"
+    },
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:57.181591046Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T20:06:56.971607Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.003102910s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "96.238.190.197",
+      "requestMethod": "POST",
+      "requestSize": "490",
+      "requestUrl": "https://vcucue-coordinator-essmeafoxq-uc.a.run.app/api/chat",
+      "responseSize": "492",
+      "serverIp": "34.143.79.2",
+      "status": 200,
+      "userAgent": "python-httpx/0.29.0"
+    },
+    "insertId": "6b1711e0000ed6e64f4a5d6c",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-12-07T20:06:57.180270186Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "d9d89ffcd77c11c9",
+    "timestamp": "2026-12-07T20:06:56.966439Z",
+    "trace": "projects/info520-data-comms-agent/traces/8bbdaa0c0aef9c3cceba9b440bf78ae9"
+  },
+  {
+    "insertId": "6b1711e0000d9bb079d6369f",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:57.181591046Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:47632 - \"POST /api/chat HTTP/1.1\" 200 OK",
+    "timestamp": "2026-12-07T20:06:56.891824Z"
+  },
+  {
+    "insertId": "6b1711e0000d9ad9592bb002",
+    "jsonPayload": {
+      "blocked": true,
+      "component": "vcucue-coordinator",
+      "event": "chat_blocked",
+      "metrics": {
+        "hop_count": 0,
+        "hops": [],
+        "total_latency_ms": 0.02,
+        "total_request_bytes": 0,
+        "total_response_bytes": 0
+      },
+      "redactions": [],
+      "reply": "Safety Policy Block (Financial Data): VCUCUE cannot access billing accounts, spend RamBucks, or purchase paid tickets autonomously. Paid event billing is on the future roadmap; please complete paid checkouts directly on vcu.edu.",
+      "request_id": "req-0606d9a1",
+      "rule_triggered": "FINANCIAL_TRANSACTION_BLOCK"
+    },
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:57.181591046Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T20:06:56.891609Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.002685790s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "96.238.190.197",
+      "requestMethod": "POST",
+      "requestSize": "482",
+      "requestUrl": "https://vcucue-coordinator-essmeafoxq-uc.a.run.app/api/chat",
+      "responseSize": "556",
+      "serverIp": "34.143.79.2",
+      "status": 200,
+      "userAgent": "python-httpx/0.29.0"
+    },
+    "insertId": "6b1711e0000d9e9900f3686c",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-12-07T20:06:57.180270186Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "c36733abf02a3904",
+    "timestamp": "2026-12-07T20:06:56.887388Z",
+    "trace": "projects/info520-data-comms-agent/traces/7a380cb283af1b9bceba9b440bf787c2",
+    "traceSampled": true
+  },
+  {
+    "insertId": "6b1711e0000cc3e972855b9b",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:57.181591046Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:11326 - \"POST /api/chat HTTP/1.1\" 200 OK",
+    "timestamp": "2026-12-07T20:06:56.836585Z"
+  },
+  {
+    "insertId": "6b1711e0000cc2df0df443db",
+    "jsonPayload": {
+      "component": "vcucue-coordinator",
+      "event": "chat_completed",
+      "metrics": {
+        "failed_hops": 1,
+        "hop_count": 2,
+        "hops": [
+          {
+            "hop_type": "A2A_JSONRPC",
+            "http_status": 200,
+            "latency_ms": 2606.99,
+            "method": "message/send",
+            "ok": true,
+            "request_bytes": 279,
+            "response_bytes": 5183,
+            "target": "vcu_events_agent",
+            "task_id": "vcucue-a7454edf",
+            "url": "https://vcucue-events-agent-essmeafoxq-uc.a.run.app"
+          },
+          {
+            "error": "Timeout after 20046.61 ms waiting for vcu_schedule_agent (limit=20.0s).",
+            "hop_type": "A2A_JSONRPC",
+            "http_status": 504,
+            "latency_ms": 20046.61,
+            "method": "message/send",
+            "ok": false,
+            "request_bytes": 262,
+            "response_bytes": 0,
+            "target": "vcu_schedule_agent",
+            "task_id": "vcucue-3b620a7b",
+            "url": "https://vcucue-schedule-agent-essmeafoxq-uc.a.run.app"
+          }
+        ],
+        "total_latency_ms": 21655.87,
+        "total_request_bytes": 541,
+        "total_response_bytes": 5183
+      },
+      "redactions": [],
+      "request_id": "req-ccb62205",
+      "student_alias": "demo_undergrad_01"
+    },
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:56.844802494Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-12-07T20:06:56.836319Z"
+  },
+  {
+    "insertId": "6b1711e0000cb8b721702151",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:56.961657420Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:56,833 [vcucue-coordinator] INFO Response received from the model.",
+    "timestamp": "2026-12-07T20:06:56.833719Z"
+  },
+  {
+    "insertId": "6b1711e0000caeaf834a2c27",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:56.961657420Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:56,831 [vcucue-coordinator] INFO HTTP Request: POST https://aiplatform.googleapis.com/v1beta1/projects/info520-data-comms-agent/locations/global/publishers/google/models/gemini-3.5-flash-lite:generateContent \"HTTP/1.1 200 OK\"",
+    "timestamp": "2026-12-07T20:06:56.831151Z"
+  },
+  {
+    "insertId": "6b1711df000e8d35bf753301",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:56.297136354Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:55,953 [vcucue-coordinator] INFO Sending out request, model: gemini-3.5-flash-lite, backend: GoogleLLMVariant.VERTEX_AI, stream: False",
+    "timestamp": "2026-12-07T20:06:55.953653Z"
+  },
+  {
+    "insertId": "6b1711df000e7e136f6d15aa",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:55.964336018Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:55,950 [vcucue-coordinator] WARNING Timeout after 20046.61 ms waiting for vcu_schedule_agent (limit=20.0s).",
+    "timestamp": "2026-12-07T20:06:55.949779Z"
+  },
+  {
+    "insertId": "6b1711ce000749281ce821d0",
+    "labels": {
+      "instanceId": "00e8a408bddec8ff581783abb1c05618e06b85e3c28ed96ebd30a89a532c453c20051e9839e1c3cda04eba730ab6ebf2b0b7594a55cd2e617b3c1493f4c4f5b564464b8bac9c5c9ccac874d15d6825da61404345515ce6714e"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:38.789270313Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-coordinator",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-coordinator-00001-6ck",
+        "service_name": "vcucue-coordinator"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:38,478 [vcucue-coordinator] INFO HTTP Request: POST https://vcucue-events-agent-essmeafoxq-uc.a.run.app \"HTTP/1.1 200 OK\"",
+    "timestamp": "2026-12-07T20:06:38.477480Z"
+  },
+  {
+    "insertId": "6b1711ce000735352785b5d6",
+    "labels": {
+      "instanceId": "00e8a408bd9ad3dadf36032e31668eeb2d4c2eed2dbcbee92ac0911a60a4c3d837056b29e9e763ceddfe0cdc328f74c711306179b7f20b24e471fb89348e0ff04782bb484237249c3e45b1a775b0a97b61508339b23f24f1ed790354"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:38.603653310Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-events-agent",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-events-agent-00002-7rh",
+        "service_name": "vcucue-events-agent"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:18716 - \"POST / HTTP/1.1\" 200 OK",
+    "timestamp": "2026-12-07T20:06:38.472373Z"
+  },
+  {
+    "insertId": "6b1711ce0006fb994ae37c5b",
+    "labels": {
+      "instanceId": "00e8a408bd9ad3dadf36032e31668eeb2d4c2eed2dbcbee92ac0911a60a4c3d837056b29e9e763ceddfe0cdc328f74c711306179b7f20b24e471fb89348e0ff04782bb484237249c3e45b1a775b0a97b61508339b23f24f1ed790354"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:38.615117035Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-events-agent",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-events-agent-00002-7rh",
+        "service_name": "vcucue-events-agent"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:38,458 [vcu-events-agent] INFO Response received from the model.",
+    "timestamp": "2026-12-07T20:06:38.457625Z"
+  },
+  {
+    "insertId": "6b1711cd000702576f7fff80",
+    "labels": {
+      "instanceId": "00e8a408bd9ad3dadf36032e31668eeb2d4c2eed2dbcbee92ac0911a60a4c3d837056b29e9e763ceddfe0cdc328f74c711306179b7f20b24e471fb89348e0ff04782bb484237249c3e45b1a775b0a97b61508339b23f24f1ed790354"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:37.610897979Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-events-agent",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-events-agent-00002-7rh",
+        "service_name": "vcucue-events-agent"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:37,459 [vcu-events-agent] INFO Sending out request, model: gemini-3.5-flash-lite, backend: GoogleLLMVariant.VERTEX_AI, stream: False",
+    "timestamp": "2026-12-07T20:06:37.459351Z"
+  },
+  {
+    "insertId": "6b1711cd0006a65d056731f3",
+    "labels": {
+      "instanceId": "00e8a408bd9ad3dadf36032e31668eeb2d4c2eed2dbcbee92ac0911a60a4c3d837056b29e9e763ceddfe0cdc328f74c711306179b7f20b24e471fb89348e0ff04782bb484237249c3e45b1a775b0a97b61508339b23f24f1ed790354"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:37.610897979Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-events-agent",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-events-agent-00002-7rh",
+        "service_name": "vcucue-events-agent"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:37,434 [vcu-events-agent] INFO HTTP Request: POST https://mcp-vcu-events-essmeafoxq-uc.a.run.app/mcp \"HTTP/1.1 200 OK\"",
+    "timestamp": "2026-12-07T20:06:37.435805Z"
+  },
+  {
+    "insertId": "6b1711cd0006887474f003d6",
+    "labels": {
+      "instanceId": "00e8a408bd0fb674bde2a2c560aeb9f2b454ebb2adb6cfc241ed670a1f3363587bd1e50af496500cfd8c8ab99b11aab4e95057955d90ba6c5591a3d21eb2df0a2d952159037d1de663efe3f2d40a6546d2d8eb91b800ed9bc9"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:37.612837655Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "mcp-vcu-events",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "mcp-vcu-events-00001-x8m",
+        "service_name": "mcp-vcu-events"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:37,429 [mcp-vcu-events] INFO Terminating session: None",
+    "timestamp": "2026-12-07T20:06:37.428148Z"
+  },
+  {
+    "insertId": "6b1711cd0006756327656f64",
+    "labels": {
+      "instanceId": "00e8a408bd0fb674bde2a2c560aeb9f2b454ebb2adb6cfc241ed670a1f3363587bd1e50af496500cfd8c8ab99b11aab4e95057955d90ba6c5591a3d21eb2df0a2d952159037d1de663efe3f2d40a6546d2d8eb91b800ed9bc9"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-12-07T20:06:37.617373932Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "mcp-vcu-events",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "mcp-vcu-events-00001-x8m",
+        "service_name": "mcp-vcu-events"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "INFO:     169.254.169.126:65496 - \"POST /mcp HTTP/1.1\" 200 OK",
+    "timestamp": "2026-12-07T20:06:37.423267Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.009365915s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2600:1900:0:2d00::600",
+      "requestMethod": "POST",
+      "requestSize": "1366",
+      "requestUrl": "https://mcp-vcu-events-essmeafoxq-uc.a.run.app/mcp",
+      "responseSize": "1961",
+      "serverIp": "2600:1900:4245:200::",
+      "status": 200,
+      "userAgent": "google-adk/2.16.0 gl-python/3.12.16"
+    },
+    "insertId": "6b1711cd00068a079347dd85",
+    "labels": {
+      "instanceId": "00e8a408bd0fb674bde2a2c560aeb9f2b454ebb2adb6cfc241ed670a1f3363587bd1e50af496500cfd8c8ab99b11aab4e95057955d90ba6c5591a3d21eb2df0a2d952159037d1de663efe3f2d40a6546d2d8eb91b800ed9bc9"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-12-07T20:06:37.621553795Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "mcp-vcu-events",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "mcp-vcu-events-00001-x8m",
+        "service_name": "mcp-vcu-events"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "f0eb6547aafc438b",
+    "timestamp": "2026-12-07T20:06:37.416246Z",
+    "trace": "projects/info520-data-comms-agent/traces/9396ddc111970cbd4694523f9344705e"
+  },
+  {
+    "insertId": "6b1711cd00064114a7c350ad",
+    "labels": {
+      "instanceId": "00e8a408bd9ad3dadf36032e31668eeb2d4c2eed2dbcbee92ac0911a60a4c3d837056b29e9e763ceddfe0cdc328f74c711306179b7f20b24e471fb89348e0ff04782bb484237249c3e45b1a775b0a97b61508339b23f24f1ed790354"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:37.610897979Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "vcucue-events-agent",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "vcucue-events-agent-00002-7rh",
+        "service_name": "vcucue-events-agent"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:37,410 [vcu-events-agent] INFO HTTP Request: POST https://mcp-vcu-events-essmeafoxq-uc.a.run.app/mcp \"HTTP/1.1 200 OK\"",
+    "timestamp": "2026-12-07T20:06:37.409876Z"
+  },
+  {
+    "insertId": "6b1711cd0005ffce5a9084f3",
+    "labels": {
+      "instanceId": "00e8a408bd0fb674bde2a2c560aeb9f2b454ebb2adb6cfc241ed670a1f3363587bd1e50af496500cfd8c8ab99b11aab4e95057955d90ba6c5591a3d21eb2df0a2d952159037d1de663efe3f2d40a6546d2d8eb91b800ed9bc9"
+    },
+    "logName": "projects/info520-data-comms-agent/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-12-07T20:06:37.612837655Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "mcp-vcu-events",
+        "location": "us-central1",
+        "project_id": "info520-data-comms-agent",
+        "revision_name": "mcp-vcu-events-00001-x8m",
+        "service_name": "mcp-vcu-events"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "2026-12-07 20:06:37,394 [mcp-vcu-events] INFO Terminating session: None",
+    "timestamp": "2026-12-07T20:06:37.393166Z"
+  }
+]
