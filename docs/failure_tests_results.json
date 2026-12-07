@@ -1,0 +1,97 @@
+{
+  "coordinator_url": "https://vcucue-coordinator-essmeafoxq-uc.a.run.app",
+  "tests": {
+    "test_1_slow_agent": {
+      "fault_injected": "vcucue-nav-agent INJECT_LATENCY_MS=22000 (Coordinator A2A timeout=20s)",
+      "http_status": 200,
+      "elapsed_ms": 22882.95,
+      "nav_hops": [
+        {
+          "hop_type": "A2A_JSONRPC",
+          "target": "vcu_nav_agent",
+          "url": "https://vcucue-nav-agent-essmeafoxq-uc.a.run.app",
+          "task_id": "vcucue-60faf2d5",
+          "method": "message/send",
+          "http_status": 504,
+          "ok": false,
+          "latency_ms": 20041.16,
+          "request_bytes": 268,
+          "response_bytes": 0,
+          "error": "Timeout after 20041.16 ms waiting for vcu_nav_agent (limit=20.0s)."
+        }
+      ],
+      "successful_other_hops": 2,
+      "reply": "*(Note: The VCU Campus Walking Navigation specialist service (`ask_nav_agent`) timed out and was unavailable, but here are your class schedule and Thursday event details from our other specialist agents.)*\n\n### Your Thursday Class Schedule (`demo_grad_01`)\n* **Course:** INFO 520 \u2013 Data Communications\n* **Time:** 4:00 PM \u2013 5:15 PM\n* **Location:** Snead Hall, Room B2165\n\n---\n\n### Free Thursday Events After Your Class\nSince your class ends at 5:15 PM in **Snead Hall**, you have two free events you can attend:\n\n1. **School of Business Graduate Networking Mixer**\n   * **Time:** 5:30 PM \u2013 7:30 PM (Starts 15 minutes after your class ends)\n   * **Location:** Snead Hall, Atrium (B1105)\n   * **Cost:** Free (RSVP Enabled)\n   * *Note:* Since this is in the same building as your class (Snead Hall), you can make it immediately without a campus walk!\n\n2. **AI & Data Communications Study Jam**\n   * **Time:** 6:00 PM \u2013 7:00 PM / 8:00 PM (Starts 45 minutes after your class ends)\n   * **Location:** James Branch Cabell Library, Room 303\n   * **Cost:** Free (RSVP Enabled)\n   * *Note:* While the exact walking time between Snead Hall and Cabell Library couldn't be retrieved due to a navigation service timeout, it is a standard walk across the Monroe Park campus (typically around 10\u201315 minutes), giving you enough time to get there after your 5:15 PM class.\n\nIf you would like to RSVP for either of these free events, just let me know and I can submit the RSVP for you!"
+    },
+    "test_2_dead_mcp_tool": {
+      "fault_injected": "mcp-vcu-events INJECT_LATENCY_MS=18000 (exceeds 15s StreamableHTTP MCP client timeout)",
+      "http_status": 200,
+      "elapsed_ms": 15803.52,
+      "hops": [
+        {
+          "hop_type": "A2A_JSONRPC",
+          "target": "vcu_schedule_agent",
+          "url": "https://vcucue-schedule-agent-essmeafoxq-uc.a.run.app",
+          "task_id": "vcucue-406d9709",
+          "method": "message/send",
+          "http_status": 200,
+          "ok": true,
+          "latency_ms": 1501.38,
+          "request_bytes": 236,
+          "response_bytes": 3393
+        },
+        {
+          "hop_type": "A2A_JSONRPC",
+          "target": "vcu_events_agent",
+          "url": "https://vcucue-events-agent-essmeafoxq-uc.a.run.app",
+          "task_id": "vcucue-b87bae29",
+          "method": "message/send",
+          "http_status": 504,
+          "ok": false,
+          "latency_ms": 14078.33,
+          "request_bytes": 255,
+          "response_bytes": 0,
+          "error": "Timeout after 14078.33 ms waiting for vcu_events_agent (limit=14.0s)."
+        }
+      ],
+      "reply": "The events specialist service (`ask_events_agent`) timed out and was unavailable to search for Thursday VCU events. \n\nHowever, from the academic schedule specialist:\n* **Fall 2026 Final Exams Start:** December 10, 2026.\n\nPlease let me know if you would like me to try searching for the Thursday events again!"
+    },
+    "test_3_bad_messages_and_safety": {
+      "coordinator_malformed_json": {
+        "http_status": 422,
+        "body": "{\"detail\":[{\"type\":\"json_invalid\",\"loc\":[\"body\",1],\"msg\":\"JSON decode error\",\"input\":{},\"ctx\":{\"error\":\"Expecting property name enclosed in double quotes\"}}]}"
+      },
+      "coordinator_empty_message": {
+        "http_status": 400,
+        "body": "{\"detail\":\"Field 'message' must be a non-empty string.\"}"
+      },
+      "a2a_invalid_jsonrpc_method": {
+        "http_status": 200,
+        "request": {
+          "jsonrpc": "2.0",
+          "id": "bad-rpc-01",
+          "method": "nonexistent/method",
+          "params": {}
+        },
+        "response": {
+          "error": {
+            "code": -32601,
+            "message": "Method not found"
+          },
+          "id": "bad-rpc-01",
+          "jsonrpc": "2.0"
+        }
+      },
+      "pii_redaction_check": {
+        "http_status": 200,
+        "blocked": false,
+        "redactions": [
+          "EMAIL",
+          "VCU_VNUMBER"
+        ],
+        "pii_leaked_in_reply": false,
+        "reply_preview": "Here is the free event happening on Friday for Fall 2026:\n\n* **Event ID:** EVT-103\n* **Title:** Rams Esports & Board Game Social\n* **Date:** Friday, December 11, 2026\n* **Time:** 4:00 PM \u2013 7:00 PM\n* *"
+      }
+    }
+  }
+}

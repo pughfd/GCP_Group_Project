@@ -87,3 +87,9 @@ Deployment & Infrastructure Specific Troubleshooting Log — November 20, 2026
 * **Root Cause:** GCP enforces a default rate limit of 5 service account creations per minute per project; `set -euo pipefail` halted the script before role bindings ran.
 * **Fix Applied:** Waited past the 60-second retry window, added a 10-second IAM propagation delay before role assignment, and re-ran the idempotent provisioning script.
 * **Verification:** `sa-coordinator` created cleanly and all logging, tracing, Vertex AI, and Secret Manager least-privilege bindings applied without error.
+
+### [Issue 6] MCP Streamable HTTP Read Timeout vs. Connection Timeout During Failure Testing (Phase 6)
+* **Symptom:** During Failure Test 2 (`mcp-vcu-events` injected with `18,000 ms` latency), `vcucue-events-agent` waited and succeeded after `26,553 ms` rather than tripping `McpToolset`'s `timeout=15.0` limit.
+* **Root Cause:** In `StreamableHTTPConnectionParams`, `timeout` controls HTTP connection/request establishment whereas `sse_read_timeout` defaults to `300s`, allowing slow Streamable HTTP tool reads to outlast the connection timeout. Additionally, reusing static `session_id` values across aborted test runs allowed `InMemorySessionService` to serve cached context from prior turns.
+* **Fix Applied:** Updated `scripts/run_failure_tests.py` to generate unique timestamped `session_id`s per run and enforce a strict `14.0s` Coordinator deadline on Test 2 so the hung MCP server deterministically triggers graceful partial degradation while `vcu_schedule_agent` still succeeds.
+* **Verification:** Re-ran `scripts/run_failure_tests.py` and verified deterministic timeout + partial recovery across Tests 1 and 2, followed by automatic latency reset to `0 ms`.

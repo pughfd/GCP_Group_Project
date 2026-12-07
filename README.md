@@ -1,84 +1,53 @@
-README.md 
-🏙️ City Events Finder
+# VCUCUE — Autonomous Multi-Agent Campus Events System on GCP
 
-> INFO 520 Data Communications — EXTRA CREDIT GCP Cloud Infrastructure Project  
-> *A serverless, load-balanced web application aggregating events across multiple APIs into a single unified view.*
+**Course:** INFO 520 — Data Communications (Fall 2026 Capstone)  
+**Live Web Chat App (Cloud Run):** https://vcucue-coordinator-essmeafoxq-uc.a.run.app  
+**GCP Project:** `info520-data-comms-agent` (`us-central1`, Vertex AI `global`)
 
-📌 Project Overview
-City Events Finder is a lightweight, serverless web application deployed on **Google Cloud Platform (GCP)**. It fetches real-time event and venue data from multiple external sources, merges and de-duplicates matching records, and enriches listings with live weather conditions.
+*(Note: Our earlier INFO 520 extra credit Flask application is preserved under Git tag `extra-credit-final` and archived in `archive_extra_credit/`.)*
 
-🌟 Key Features
-**Multi-Source Event Aggregation:** Combines listings from Ticketmaster, SeatGeek, and Open-Meteo APIs.
-**Serverless Execution:** Deployed as isolated microservice containers on **GCP Cloud Run**.
-**Zero-Trust & Access Control:** External API keys stored in **GCP Secret Manager** and dynamically injected at runtime via dedicated IAM Service Accounts.
-**Cost & Traffic Optimization:** Configured with `min-instances = 0` to maintain zero cost while idle, fronted by an **External HTTP(S) Load Balancer** with a **Serverless NEG**.
+## System Overview
 
- 📐 Architecture & Data Flow
-Inbound User Request
-│
-▼
-External HTTP(S) Load Balancer
-│ (Serverless NEG)
-▼
-GCP Cloud Run Service: city-events-app  ───► (Reads Keys via IAM) ───► GCP Secret Manager
-│
-├───────────────────────┼───────────────────────┐
-▼                       ▼                       ▼
-Ticketmaster API     Serp API Google Events      Open-Meteo Weather API
+**VCUCUE** ("When & Where for VC-YOU") is a student-facing campus events manager powered by **Google ADK**, **Agent-to-Agent (A2A)** JSON-RPC 2.0 over HTTPS, and **Model Context Protocol (MCP)** over Streamable HTTP. All student profiles, schedules, and events are **100% synthetic Fall 2026 data**.
 
+| Cloud Run Service | Role | Protocol | Access & Service Account |
+| :--- | :--- | :--- | :--- |
+| `vcucue-coordinator` | Web Chat UI + ADK Coordinator + Safety Guardrail | Public HTTPS + **SSE**; A2A Client | Public; `sa-coordinator` (invokes 3 Helpers only) |
+| `vcucue-events-agent` | Helper 1: VCU events search & free RSVPs | A2A Server + MCP Client | Private (`403` external); `sa-agent-events` |
+| `vcucue-schedule-agent` | Helper 2: Fall 2026 deadlines & schedule conflict checks | A2A Server + MCP Client | Private (`403` external); `sa-agent-schedule` |
+| `vcucue-nav-agent` | Helper 3: On-campus Monroe Park walking time estimates | A2A Server + MCP Client | Private (`403` external); `sa-agent-nav` |
+| `mcp-vcu-events` | MCP Server 1: `search_events`, `get_event_details`, `rsvp_event`, `list_rsvps` | Streamable HTTP (`/mcp`) | Private (`403` external); `sa-mcp-events` + Secret Manager |
+| `mcp-vcu-campus` | MCP Server 2: `get_student_schedule`, `get_academic_deadlines`, `estimate_walk_time`, `list_buildings` | Streamable HTTP (`/mcp`) | Private (`403` external); `sa-mcp-campus` |
 
-📁 Repository Structure
-```text
-├── app/
-│   ├── main.py              # Flask backend logic & API data merging
-│   ├── templates/           # Lightweight HTML frontend
-│   └── requirements.txt     # Python dependencies
-├── scripts/
-│   ├── setup_secrets.sh     # GCP Secret Manager & IAM configuration script
-│   └── deploy_cloudrun.sh   # Artifact Registry build & Cloud Run deployment
-├── Dockerfile               # Container build configuration (Exposes Port 8080)
-├── TROUBLESHOOTING.md       # Team incident log & resolution history
-└──README.md                # Project documentation
-└──savingtime.md
-🚀 Quick Start & Local Testing
-Prerequisites
-Python 3.11+
-Docker Desktop
-Google Cloud SDK (gcloud)
-1. Clone & Set Up Environment
-git clone https://github.com/[your-username]/city-events-finder.git
-cd city-events-finder/app
-pip install -r requirements.txt
-2. Set Local Environment Variables
-export TICKETMASTER_API_KEY="your_local_key"
-export SERPAPI_API_KEY="your_local_key"
-python main.py
-Access the app locally at http://localhost:8080.
-☁️ Google Cloud Deployment
-1. Secret & IAM Setup
-Run the initial provisioning script to store keys in Secret Manager and assign least-privilege service account roles:
-bash scripts/setup_secrets.sh
-2. Build & Deploy Container
-Build the container image, push to GCP Artifact Registry, and deploy to Cloud Run:
-# Build & Push
-gcloud builds submit --tag us-central1-docker.pkg.dev/[PROJECT_ID]/city-events-repo/city-events-app:v1
+## Security & Safety Guardrails
 
-# Deploy to Cloud Run
-gcloud run deploy city-events-service \
-    --image us-central1-docker.pkg.dev/[PROJECT_ID]/city-events-repo/city-events-app:v1 \
-    --region us-central1 \
-    --min-instances 0 \
-    --max-instances 5 \
-    --set-secrets "TICKETMASTER_API_KEY=TICKETMASTER_API_KEY:latest,SEATGEEK_API_KEY=SEATGEEK_API_KEY:latest"
+* **Transport & Identity:** Every service-to-service hop uses HTTPS (TLS) with per-service Cloud Run OIDC ID tokens and 6 dedicated least-privilege Service Accounts. Direct unauthenticated calls to Helpers and MCP servers return `403 Forbidden`.
+* **Secrets Management:** Internal secrets (`vcu-internal-secret`) are stored in Google Cloud Secret Manager and mounted into Cloud Run rather than committed to source control.
+* **Policy & PII Guardrail (`coordinator/safety.py`):** Short-circuits requests involving money/RamBucks/paid tickets, grades/GPAs/transcripts, health records, class add/drop, or credential extraction before downstream delegation, and redacts PII (V-numbers, emails, SSNs, card numbers) on input and output.
 
-👥 Team & Roles 
-Elisa Hartl:  Governance & Cloud Management (IAM Policies, Secret Manager Integration, Load Balancer NEG Wiring, Architecture Documentation).
-Franklin Pugh: Technical & Development (Flask Backend API Merging Logic, Dockerization, Artifact Registry Pipeline, Deployment Scripts).
+## Repository Layout
 
-📜 License & Acknowledgments
-Built for INFO 520 Data Communications (Fall 2026) at Virginia Commonwealth University. Powered by Google Cloud Platform.
-Gemini assistance for Read.me template, html template full citation:
-Google. (2026, November 18).HTML5 and CSS starter template and frontend search interface for City Events Finder [Generative AI chat]. Gemini. https://gemini.google.com 
-"Write a clean, modern HTML5 and CSS starter template for an index.html university project"
+* `coordinator/` — FastAPI + ADK Coordinator, SSE web chat UI (`index.html`), A2A wire client, and safety guardrail
+* `agents/` — 3 standalone ADK A2A helper agents (`events_agent`, `schedule_agent`, `nav_agent`)
+* `mcp_servers/` — 2 standalone FastMCP Streamable HTTP servers (`vcu_events`, `vcu_campus`)
+* `scripts/` — IAM/Secret Manager setup, Cloud Run deployment, local tests, 20-request benchmark, and 3 failure tests
+* `docs/` — Captured wire messages (`sample_mcp_messages.json`, `sample_a2a_messages.json`), benchmark results (`benchmark_20_summary.md`), failure test results (`failure_tests_summary.md`), and Cloud Logging excerpt
+* `TROUBLESHOOTING Log.md` — Full implementation and debugging log (Issues 0–6)
 
+## Running & Testing
 
+```bash
+# Provision Secret Manager + 6 least-privilege Service Accounts
+./scripts/setup_iam_and_secrets.sh
+
+# Deploy all 6 services to Cloud Run and bind per-service IAM
+./scripts/deploy_cloud_run.sh
+
+# Run 20-request production benchmark & 3 failure recovery tests
+python scripts/benchmark_20.py
+python scripts/run_failure_tests.py
+```
+
+## AI Assistance Disclosure
+
+Generative AI (Gemini) was used as an engineering pair-programmer during implementation to scaffold FastMCP server modules, Google ADK A2A agent wrappers, Cloud Run deployment scripts, automated benchmark/failure test harnesses, and troubleshooting diagnostics. All architecture decisions, VCU domain scoping, GCP IAM configurations, live deployments, and test verifications were executed and reviewed by the team.
