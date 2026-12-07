@@ -1,0 +1,755 @@
+[
+  {
+    "agent": "vcu_events_agent",
+    "card_url": "http://127.0.0.1:8101/.well-known/agent-card.json",
+    "card": {
+      "name": "vcu_events_agent",
+      "description": "VCU campus events specialist. Searches Fall 2026 VCU-sponsored events for undergrad and graduate students, checks event details, lists RSVPs, and submits RSVPs for free events.",
+      "supportedInterfaces": [
+        {
+          "url": "http://127.0.0.1:8101",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        }
+      ],
+      "version": "0.0.1",
+      "capabilities": {
+        "streaming": true
+      },
+      "defaultInputModes": [
+        "text/plain"
+      ],
+      "defaultOutputModes": [
+        "text/plain"
+      ],
+      "skills": [
+        {
+          "id": "vcu_events_agent",
+          "name": "model",
+          "description": "VCU campus events specialist. Searches Fall 2026 VCU-sponsored events for undergrad and graduate students, checks event details, lists RSVPs, and submits RSVPs for free events.",
+          "tags": [
+            "llm"
+          ]
+        },
+        {
+          "id": "vcu_events_agent-get_event_details",
+          "name": "get_event_details",
+          "description": "Fetch complete details for a single VCU event by event_id (e.g., EVT-101).",
+          "tags": [
+            "llm",
+            "tools"
+          ]
+        },
+        {
+          "id": "vcu_events_agent-list_rsvps",
+          "name": "list_rsvps",
+          "description": "List all current Fall 2026 event RSVPs for a synthetic student alias.",
+          "tags": [
+            "llm",
+            "tools"
+          ]
+        },
+        {
+          "id": "vcu_events_agent-rsvp_event",
+          "name": "rsvp_event",
+          "description": "RSVP a synthetic student alias to a FREE, RSVP-enabled VCU event. Blocks paid events and financial transactions.",
+          "tags": [
+            "llm",
+            "tools"
+          ]
+        },
+        {
+          "id": "vcu_events_agent-search_events",
+          "name": "search_events",
+          "description": "Search Fall 2026 VCU-sponsored campus events by keyword, category, day of week, or audience (all/undergraduate/graduate).",
+          "tags": [
+            "llm",
+            "tools"
+          ]
+        }
+      ]
+    },
+    "rpc_url": "http://127.0.0.1:8101",
+    "latency_ms": 2882.06,
+    "request_bytes": 244,
+    "response_bytes": 5720,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": "req-5fea9e37",
+      "method": "message/send",
+      "params": {
+        "message": {
+          "role": "user",
+          "messageId": "d328ebd5fe6d4a0f9b35bf4fa2b4c478",
+          "parts": [
+            {
+              "kind": "text",
+              "text": "What free VCU events are happening on Thursday?"
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": "req-5fea9e37",
+      "jsonrpc": "2.0",
+      "result": {
+        "artifacts": [
+          {
+            "artifactId": "0a5b7f01-c048-4fce-a70e-257780394148",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "Here are the free VCU events happening on Thursday (December 10, 2026):\n\n1. **School of Business Graduate Networking Mixer**\n   - **Event ID:** EVT-101\n   - **Day of Week:** Thursday\n   - **Date:** 2026-12-10\n   - **Time:** 17:30 - 19:30\n   - **Location:** Snead Hall, Atrium (B1105)\n   - **Cost:** $0.00 (Free)\n   - **RSVP Enabled:** Yes\n   - **Description:** Free mixer for VCU School of Business graduate students and local Richmond tech employers.\n\n2. **AI & Data Communications Study Jam**\n   - **Event ID:** EVT-102\n   - **Day of Week:** Thursday\n   - **Date:** 2026-12-10\n   - **Time:** 18:00 - 20:00\n   - **Location:** James Branch Cabell Library, Room 303\n   - **Cost:** $0.00 (Free)\n   - **RSVP Enabled:** Yes\n   - **Description:** Drop-in finals prep and project review session hosted by the VCU Computing Club."
+              }
+            ]
+          }
+        ],
+        "contextId": "e780e6e8-18a7-43d1-827f-0d24185f0358",
+        "history": [
+          {
+            "contextId": "e780e6e8-18a7-43d1-827f-0d24185f0358",
+            "kind": "message",
+            "messageId": "d328ebd5fe6d4a0f9b35bf4fa2b4c478",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "What free VCU events are happening on Thursday?"
+              }
+            ],
+            "role": "user",
+            "taskId": "66f85234-d0a9-488c-858e-7f26b7c66291"
+          },
+          {
+            "kind": "message",
+            "messageId": "8beeaa43-a0c1-4bfd-8076-6261e358e92e",
+            "parts": [
+              {
+                "data": {
+                  "args": {
+                    "day_of_week": "Thursday"
+                  },
+                  "id": "call_18400489040804074871",
+                  "name": "search_events"
+                },
+                "kind": "data",
+                "metadata": {
+                  "adk_type": "function_call",
+                  "adk_thought_signature": "AY89a1+motpuxYBbBbswS8SyhS++cqnhao3yUsc2bchngwGv5j30+STdS41vVqeGtjf6K7DF+/zcGEjEsmp7pZ3St0n7v+HMK72jydb5NVkzJZH8a37uTLGPHmYdFaN3fczy57fQvGazAOztzTcfQ5fxqu1nTs37V1ixdSKRpUcQGGBrG+SGXpjFfhv4"
+                }
+              }
+            ],
+            "role": "agent"
+          },
+          {
+            "kind": "message",
+            "messageId": "1d2d09fa-6c1f-4006-bba3-59354ac9ba81",
+            "parts": [
+              {
+                "data": {
+                  "response": {
+                    "structuredContent": {
+                      "count": 2.0,
+                      "events": [
+                        {
+                          "category": "networking",
+                          "building": "Snead Hall",
+                          "date": "2026-12-10",
+                          "description": "Free mixer for VCU School of Business graduate students and local Richmond tech employers.",
+                          "room": "Atrium (B1105)",
+                          "start_time": "17:30",
+                          "audience": "graduate",
+                          "day_of_week": "Thursday",
+                          "title": "School of Business Graduate Networking Mixer",
+                          "cost_usd": 0.0,
+                          "end_time": "19:30",
+                          "rsvp_enabled": true,
+                          "event_id": "EVT-101"
+                        },
+                        {
+                          "category": "academic",
+                          "building": "James Branch Cabell Library",
+                          "date": "2026-12-10",
+                          "description": "Drop-in finals prep and project review session hosted by the VCU Computing Club.",
+                          "room": "Room 303",
+                          "start_time": "18:00",
+                          "audience": "all",
+                          "day_of_week": "Thursday",
+                          "title": "AI & Data Communications Study Jam",
+                          "cost_usd": 0.0,
+                          "end_time": "20:00",
+                          "rsvp_enabled": true,
+                          "event_id": "EVT-102"
+                        }
+                      ],
+                      "semester": "Fall 2026"
+                    },
+                    "isError": false,
+                    "content": [
+                      {
+                        "text": "{\"semester\":\"Fall 2026\",\"count\":2,\"events\":[{\"event_id\":\"EVT-101\",\"title\":\"School of Business Graduate Networking Mixer\",\"category\":\"networking\",\"audience\":\"graduate\",\"day_of_week\":\"Thursday\",\"date\":\"2026-12-10\",\"start_time\":\"17:30\",\"end_time\":\"19:30\",\"building\":\"Snead Hall\",\"room\":\"Atrium (B1105)\",\"rsvp_enabled\":true,\"cost_usd\":0.0,\"description\":\"Free mixer for VCU School of Business graduate students and local Richmond tech employers.\"},{\"event_id\":\"EVT-102\",\"title\":\"AI & Data Communications Study Jam\",\"category\":\"academic\",\"audience\":\"all\",\"day_of_week\":\"Thursday\",\"date\":\"2026-12-10\",\"start_time\":\"18:00\",\"end_time\":\"20:00\",\"building\":\"James Branch Cabell Library\",\"room\":\"Room 303\",\"rsvp_enabled\":true,\"cost_usd\":0.0,\"description\":\"Drop-in finals prep and project review session hosted by the VCU Computing Club.\"}]}",
+                        "type": "text"
+                      }
+                    ]
+                  },
+                  "id": "call_18400489040804074871",
+                  "name": "search_events"
+                },
+                "kind": "data",
+                "metadata": {
+                  "adk_type": "function_response"
+                }
+              }
+            ],
+            "role": "agent"
+          },
+          {
+            "kind": "message",
+            "messageId": "baf31b75-cb02-4a8c-a0d4-c53504921551",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "Here are the free VCU events happening on Thursday (December 10, 2026):\n\n1. **School of Business Graduate Networking Mixer**\n   - **Event ID:** EVT-101\n   - **Day of Week:** Thursday\n   - **Date:** 2026-12-10\n   - **Time:** 17:30 - 19:30\n   - **Location:** Snead Hall, Atrium (B1105)\n   - **Cost:** $0.00 (Free)\n   - **RSVP Enabled:** Yes\n   - **Description:** Free mixer for VCU School of Business graduate students and local Richmond tech employers.\n\n2. **AI & Data Communications Study Jam**\n   - **Event ID:** EVT-102\n   - **Day of Week:** Thursday\n   - **Date:** 2026-12-10\n   - **Time:** 18:00 - 20:00\n   - **Location:** James Branch Cabell Library, Room 303\n   - **Cost:** $0.00 (Free)\n   - **RSVP Enabled:** Yes\n   - **Description:** Drop-in finals prep and project review session hosted by the VCU Computing Club."
+              }
+            ],
+            "role": "agent"
+          }
+        ],
+        "id": "66f85234-d0a9-488c-858e-7f26b7c66291",
+        "kind": "task",
+        "metadata": {
+          "adk_author": "vcu_events_agent",
+          "adk_app_name": "vcu_events_agent",
+          "adk_user_id": "A2A_USER_e780e6e8-18a7-43d1-827f-0d24185f0358",
+          "adk_invocation_id": "e-0b28e58c-770b-4526-b97d-97c80e7f85d8",
+          "adk_custom_metadata": "{\"adk:tool_display_names\": {\"search_events\": \"Search Events\"}}",
+          "adk_usage_metadata": {
+            "promptTokenCount": 1143.0,
+            "totalTokenCount": 1430.0,
+            "trafficType": "ON_DEMAND",
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 1143.0
+              }
+            ],
+            "candidatesTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 287.0
+              }
+            ],
+            "candidatesTokenCount": 287.0
+          },
+          "adk_actions": {
+            "artifactDelta": {},
+            "requestedAuthConfigs": {},
+            "stateDelta": {},
+            "requestedToolConfirmations": {}
+          },
+          "adk_session_id": "e780e6e8-18a7-43d1-827f-0d24185f0358",
+          "adk_event_id": "c39efa6e-7b6e-4f2a-a22b-bf19a0baf90e"
+        },
+        "status": {
+          "state": "completed",
+          "timestamp": "2026-12-07T19:17:49.439269Z"
+        }
+      }
+    }
+  },
+  {
+    "agent": "vcu_schedule_agent",
+    "card_url": "http://127.0.0.1:8102/.well-known/agent-card.json",
+    "card": {
+      "name": "vcu_schedule_agent",
+      "description": "VCU academic calendar and student schedule specialist. Checks published Fall 2026 academic deadlines and cross-references synthetic current-semester class schedules for conflicts.",
+      "supportedInterfaces": [
+        {
+          "url": "http://127.0.0.1:8102",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        }
+      ],
+      "version": "0.0.1",
+      "capabilities": {
+        "streaming": true
+      },
+      "defaultInputModes": [
+        "text/plain"
+      ],
+      "defaultOutputModes": [
+        "text/plain"
+      ],
+      "skills": [
+        {
+          "id": "vcu_schedule_agent",
+          "name": "model",
+          "description": "VCU academic calendar and student schedule specialist. Checks published Fall 2026 academic deadlines and cross-references synthetic current-semester class schedules for conflicts.",
+          "tags": [
+            "llm"
+          ]
+        },
+        {
+          "id": "vcu_schedule_agent-get_academic_deadlines",
+          "name": "get_academic_deadlines",
+          "description": "List published Fall 2026 VCU academic calendar deadlines (registration, academic, exams, graduation).",
+          "tags": [
+            "llm",
+            "tools"
+          ]
+        },
+        {
+          "id": "vcu_schedule_agent-get_student_schedule",
+          "name": "get_student_schedule",
+          "description": "Get a synthetic student's CURRENT semester (Fall 2026) class schedule. Read-only; never includes grades or future terms.",
+          "tags": [
+            "llm",
+            "tools"
+          ]
+        }
+      ]
+    },
+    "rpc_url": "http://127.0.0.1:8102",
+    "latency_ms": 2574.19,
+    "request_bytes": 271,
+    "response_bytes": 4986,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": "req-c4ff34ed",
+      "method": "message/send",
+      "params": {
+        "message": {
+          "role": "user",
+          "messageId": "4f8b4568dee14c7f944d4332c8450781",
+          "parts": [
+            {
+              "kind": "text",
+              "text": "What classes does demo_grad_01 have on Thursday, and when do finals start?"
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": "req-c4ff34ed",
+      "jsonrpc": "2.0",
+      "result": {
+        "artifacts": [
+          {
+            "artifactId": "d0208dab-d766-44f3-8097-9e2594f43747",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "**Classes for `demo_grad_01` on Thursday:**\n* **INFO 520: Data Communications**\n  * **Time:** 16:00 \u2013 17:15 (4:00 PM \u2013 5:15 PM)\n  * **Location:** Snead Hall, Room B2165\n\n**Fall 2026 Final Examinations Start Date:**\n* Final examinations begin on **December 10, 2026** (preceded by Reading Day on December 9, 2026)."
+              }
+            ]
+          }
+        ],
+        "contextId": "20f1da70-347b-42d7-a4f2-246f82790f20",
+        "history": [
+          {
+            "contextId": "20f1da70-347b-42d7-a4f2-246f82790f20",
+            "kind": "message",
+            "messageId": "4f8b4568dee14c7f944d4332c8450781",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "What classes does demo_grad_01 have on Thursday, and when do finals start?"
+              }
+            ],
+            "role": "user",
+            "taskId": "eafbb748-7e0a-4775-90fc-41772b9baff0"
+          },
+          {
+            "kind": "message",
+            "messageId": "5e75c927-7c4b-43f9-8962-5bb2935bed2c",
+            "parts": [
+              {
+                "data": {
+                  "name": "get_student_schedule",
+                  "id": "call_15257259177742715726",
+                  "args": {
+                    "student_alias": "demo_grad_01",
+                    "day_of_week": "Thursday"
+                  }
+                },
+                "kind": "data",
+                "metadata": {
+                  "adk_thought_signature": "AY89a196qtNskCC0bbfxRmTQL23dQMrMn7DVq5h2MMG3hRaIWRhIdsfdyzTDbptnDuC/Q2V+5NHkD1qf5eXnupACgp5l482dK6Dp/Bwhk2m2YhlcX9kvPFC6NCPg4Lmqaz4v1JSYxbFMNsg7ngCRGP/29cBTLchEbPF26ageGkQnJOwyu5Raq79+E40=",
+                  "adk_type": "function_call"
+                }
+              },
+              {
+                "data": {
+                  "name": "get_academic_deadlines",
+                  "id": "call_15257259177742713945",
+                  "args": {
+                    "category": "exams"
+                  }
+                },
+                "kind": "data",
+                "metadata": {
+                  "adk_type": "function_call"
+                }
+              }
+            ],
+            "role": "agent"
+          },
+          {
+            "kind": "message",
+            "messageId": "f68f5d71-4773-4201-a945-9c07fc7c4cba",
+            "parts": [
+              {
+                "data": {
+                  "name": "get_student_schedule",
+                  "id": "call_15257259177742715726",
+                  "response": {
+                    "isError": false,
+                    "structuredContent": {
+                      "classes": [
+                        {
+                          "days": "Tuesday,Thursday",
+                          "end_time": "17:15",
+                          "room": "B2165",
+                          "course": "INFO 520",
+                          "building": "Snead Hall",
+                          "title": "Data Communications",
+                          "start_time": "16:00"
+                        }
+                      ],
+                      "student_alias": "demo_grad_01",
+                      "found": true,
+                      "semester": "Fall 2026 (Current Semester Only)"
+                    },
+                    "content": [
+                      {
+                        "text": "{\"found\":true,\"semester\":\"Fall 2026 (Current Semester Only)\",\"student_alias\":\"demo_grad_01\",\"classes\":[{\"course\":\"INFO 520\",\"title\":\"Data Communications\",\"days\":\"Tuesday,Thursday\",\"start_time\":\"16:00\",\"end_time\":\"17:15\",\"building\":\"Snead Hall\",\"room\":\"B2165\"}]}",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                },
+                "kind": "data",
+                "metadata": {
+                  "adk_type": "function_response"
+                }
+              },
+              {
+                "data": {
+                  "name": "get_academic_deadlines",
+                  "id": "call_15257259177742713945",
+                  "response": {
+                    "isError": false,
+                    "structuredContent": {
+                      "deadlines": [
+                        {
+                          "audience": "all",
+                          "date": "2026-12-09",
+                          "deadline_id": "DL-04",
+                          "title": "Reading Day (No Regular Classes)",
+                          "category": "exams"
+                        },
+                        {
+                          "audience": "all",
+                          "date": "2026-12-10",
+                          "deadline_id": "DL-05",
+                          "title": "Fall 2026 Final Examinations Begin",
+                          "category": "exams"
+                        },
+                        {
+                          "audience": "all",
+                          "date": "2026-12-16",
+                          "deadline_id": "DL-06",
+                          "title": "Fall 2026 Final Examinations End & Residence Halls Close at 7:00 PM",
+                          "category": "exams"
+                        }
+                      ],
+                      "semester": "Fall 2026",
+                      "count": 3.0
+                    },
+                    "content": [
+                      {
+                        "text": "{\"semester\":\"Fall 2026\",\"count\":3,\"deadlines\":[{\"deadline_id\":\"DL-04\",\"date\":\"2026-12-09\",\"title\":\"Reading Day (No Regular Classes)\",\"category\":\"exams\",\"audience\":\"all\"},{\"deadline_id\":\"DL-05\",\"date\":\"2026-12-10\",\"title\":\"Fall 2026 Final Examinations Begin\",\"category\":\"exams\",\"audience\":\"all\"},{\"deadline_id\":\"DL-06\",\"date\":\"2026-12-16\",\"title\":\"Fall 2026 Final Examinations End & Residence Halls Close at 7:00 PM\",\"category\":\"exams\",\"audience\":\"all\"}]}",
+                        "type": "text"
+                      }
+                    ]
+                  }
+                },
+                "kind": "data",
+                "metadata": {
+                  "adk_type": "function_response"
+                }
+              }
+            ],
+            "role": "agent"
+          },
+          {
+            "kind": "message",
+            "messageId": "78bb4fda-24d9-4f24-a349-120ff485c364",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "**Classes for `demo_grad_01` on Thursday:**\n* **INFO 520: Data Communications**\n  * **Time:** 16:00 \u2013 17:15 (4:00 PM \u2013 5:15 PM)\n  * **Location:** Snead Hall, Room B2165\n\n**Fall 2026 Final Examinations Start Date:**\n* Final examinations begin on **December 10, 2026** (preceded by Reading Day on December 9, 2026)."
+              }
+            ],
+            "role": "agent"
+          }
+        ],
+        "id": "eafbb748-7e0a-4775-90fc-41772b9baff0",
+        "kind": "task",
+        "metadata": {
+          "adk_custom_metadata": "{\"adk:tool_display_names\": {\"get_student_schedule\": \"Get Student Schedule\", \"get_academic_deadlines\": \"Get Academic Deadlines\"}}",
+          "adk_session_id": "20f1da70-347b-42d7-a4f2-246f82790f20",
+          "adk_usage_metadata": {
+            "candidatesTokenCount": 123.0,
+            "trafficType": "ON_DEMAND",
+            "promptTokenCount": 985.0,
+            "totalTokenCount": 1108.0,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 985.0
+              }
+            ],
+            "candidatesTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 123.0
+              }
+            ]
+          },
+          "adk_author": "vcu_schedule_agent",
+          "adk_user_id": "A2A_USER_20f1da70-347b-42d7-a4f2-246f82790f20",
+          "adk_app_name": "vcu_schedule_agent",
+          "adk_actions": {
+            "stateDelta": {},
+            "artifactDelta": {},
+            "requestedToolConfirmations": {},
+            "requestedAuthConfigs": {}
+          },
+          "adk_invocation_id": "e-65474faf-2c60-4b91-ad61-357709f0d70d",
+          "adk_event_id": "0e5d1b7c-65ea-4c96-b77c-f346fcad177c"
+        },
+        "status": {
+          "state": "completed",
+          "timestamp": "2026-12-07T19:17:52.024344Z"
+        }
+      }
+    }
+  },
+  {
+    "agent": "vcu_nav_agent",
+    "card_url": "http://127.0.0.1:8103/.well-known/agent-card.json",
+    "card": {
+      "name": "vcu_nav_agent",
+      "description": "VCU Monroe Park campus walking navigation specialist. Estimates on-campus walking times and sidewalk distances between VCU academic buildings, dorms, and event venues.",
+      "supportedInterfaces": [
+        {
+          "url": "http://127.0.0.1:8103",
+          "protocolBinding": "JSONRPC",
+          "protocolVersion": "1.0"
+        }
+      ],
+      "version": "0.0.1",
+      "capabilities": {
+        "streaming": true
+      },
+      "defaultInputModes": [
+        "text/plain"
+      ],
+      "defaultOutputModes": [
+        "text/plain"
+      ],
+      "skills": [
+        {
+          "id": "vcu_nav_agent",
+          "name": "model",
+          "description": "VCU Monroe Park campus walking navigation specialist. Estimates on-campus walking times and sidewalk distances between VCU academic buildings, dorms, and event venues.",
+          "tags": [
+            "llm"
+          ]
+        },
+        {
+          "id": "vcu_nav_agent-estimate_walk_time",
+          "name": "estimate_walk_time",
+          "description": "Estimate ON-CAMPUS WALKING time (minutes) and sidewalk distance between two VCU buildings/dorms using campus GIS coordinates.",
+          "tags": [
+            "llm",
+            "tools"
+          ]
+        },
+        {
+          "id": "vcu_nav_agent-list_buildings",
+          "name": "list_buildings",
+          "description": "List supported VCU Monroe Park campus buildings and dorms available for walking-time estimates.",
+          "tags": [
+            "llm",
+            "tools"
+          ]
+        }
+      ]
+    },
+    "rpc_url": "http://127.0.0.1:8103",
+    "latency_ms": 2106.12,
+    "request_bytes": 265,
+    "response_bytes": 3293,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": "req-199f051e",
+      "method": "message/send",
+      "params": {
+        "message": {
+          "role": "user",
+          "messageId": "2a90a6a8f5174129b5f13bb3d2935614",
+          "parts": [
+            {
+              "kind": "text",
+              "text": "How long is the walk from Snead Hall to James Branch Cabell Library?"
+            }
+          ]
+        }
+      }
+    },
+    "response": {
+      "id": "req-199f051e",
+      "jsonrpc": "2.0",
+      "result": {
+        "artifacts": [
+          {
+            "artifactId": "b58cc099-5373-4bbb-bdc3-090893732e7e",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "The walk from **Snead Hall** to **James Branch Cabell Library** takes approximately **6 minutes** (about 0.25 miles / 406 meters) following sidewalk routes on the VCU Monroe Park campus."
+              }
+            ]
+          }
+        ],
+        "contextId": "1703245b-f4f3-4de8-b79c-c4414adb75c9",
+        "history": [
+          {
+            "contextId": "1703245b-f4f3-4de8-b79c-c4414adb75c9",
+            "kind": "message",
+            "messageId": "2a90a6a8f5174129b5f13bb3d2935614",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "How long is the walk from Snead Hall to James Branch Cabell Library?"
+              }
+            ],
+            "role": "user",
+            "taskId": "53c34764-0bc7-4248-9290-3ad866b2f70a"
+          },
+          {
+            "kind": "message",
+            "messageId": "5650868e-0c55-48c2-a72e-ddf2e5839110",
+            "parts": [
+              {
+                "data": {
+                  "args": {
+                    "origin_building": "Snead Hall",
+                    "destination_building": "James Branch Cabell Library"
+                  },
+                  "id": "call_10801749935887705899",
+                  "name": "estimate_walk_time"
+                },
+                "kind": "data",
+                "metadata": {
+                  "adk_type": "function_call",
+                  "adk_thought_signature": "AY89a19AbaoPV2U9hY+ZPf8D/6EQxL5gRDIyyw8iTKehBgLxzQ8LmQ+YyRx1Ig5hK0kC6VPpx6HEtPS4cZ/MR2T+DCn8slJc3fvH5zzLRIPA8uKRFb5jtlzwh72/eqfkpbWgmLOAfdlzZ8DgO92pgxWcDEi9XuNX9si4OiiCN2lbMbuxfES7topHFjAP"
+                }
+              }
+            ],
+            "role": "agent"
+          },
+          {
+            "kind": "message",
+            "messageId": "6424146a-4749-41cd-902d-df7849e4cc3b",
+            "parts": [
+              {
+                "data": {
+                  "id": "call_10801749935887705899",
+                  "response": {
+                    "structuredContent": {
+                      "distance_miles": 0.25,
+                      "mode": "walking",
+                      "distance_meters": 406.0,
+                      "destination": "James Branch Cabell Library",
+                      "note": "On-campus walking estimate only (driving/off-campus traffic is on the future roadmap).",
+                      "origin": "Snead Hall",
+                      "found": true,
+                      "estimated_walk_minutes": 6.0
+                    },
+                    "content": [
+                      {
+                        "text": "{\"found\":true,\"origin\":\"Snead Hall\",\"destination\":\"James Branch Cabell Library\",\"mode\":\"walking\",\"distance_meters\":406,\"distance_miles\":0.25,\"estimated_walk_minutes\":6,\"note\":\"On-campus walking estimate only (driving/off-campus traffic is on the future roadmap).\"}",
+                        "type": "text"
+                      }
+                    ],
+                    "isError": false
+                  },
+                  "name": "estimate_walk_time"
+                },
+                "kind": "data",
+                "metadata": {
+                  "adk_type": "function_response"
+                }
+              }
+            ],
+            "role": "agent"
+          },
+          {
+            "kind": "message",
+            "messageId": "e38267ee-77ef-46c6-8fda-d64f3ffed203",
+            "parts": [
+              {
+                "kind": "text",
+                "text": "The walk from **Snead Hall** to **James Branch Cabell Library** takes approximately **6 minutes** (about 0.25 miles / 406 meters) following sidewalk routes on the VCU Monroe Park campus."
+              }
+            ],
+            "role": "agent"
+          }
+        ],
+        "id": "53c34764-0bc7-4248-9290-3ad866b2f70a",
+        "kind": "task",
+        "metadata": {
+          "adk_event_id": "66fca4df-08fe-4806-9468-9d76c0660134",
+          "adk_actions": {
+            "artifactDelta": {},
+            "stateDelta": {},
+            "requestedAuthConfigs": {},
+            "requestedToolConfirmations": {}
+          },
+          "adk_invocation_id": "e-1c2d4717-c1e3-4d00-82f8-bddd53a499b9",
+          "adk_user_id": "A2A_USER_1703245b-f4f3-4de8-b79c-c4414adb75c9",
+          "adk_session_id": "1703245b-f4f3-4de8-b79c-c4414adb75c9",
+          "adk_custom_metadata": "{\"adk:tool_display_names\": {\"estimate_walk_time\": \"Estimate Walk Time\"}}",
+          "adk_app_name": "vcu_nav_agent",
+          "adk_author": "vcu_nav_agent",
+          "adk_usage_metadata": {
+            "trafficType": "ON_DEMAND",
+            "candidatesTokenCount": 48.0,
+            "promptTokenCount": 590.0,
+            "totalTokenCount": 638.0,
+            "candidatesTokensDetails": [
+              {
+                "tokenCount": 48.0,
+                "modality": "TEXT"
+              }
+            ],
+            "promptTokensDetails": [
+              {
+                "tokenCount": 590.0,
+                "modality": "TEXT"
+              }
+            ]
+          }
+        },
+        "status": {
+          "state": "completed",
+          "timestamp": "2026-12-07T19:17:54.135390Z"
+        }
+      }
+    }
+  }
+]

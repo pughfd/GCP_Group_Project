@@ -69,3 +69,15 @@ Deployment & Infrastructure Specific Troubleshooting Log — November 20, 2026
 * **Root Cause:** WSL2 lacks a default Linux GUI browser handler for `gio` to open the local OAuth callback URL automatically.
 * **Fix Applied:** Re-ran both authentication commands with the `--no-launch-browser` flag and completed the OAuth verification code flow via the Windows host browser.
 * **Verification:** Authenticated as `pughfd@vcu.edu`, set active project to `info520-data-comms-agent`, and configured Application Default Credentials.
+
+### [Issue 3] Starlette Middleware AttributeError on ADK `to_a2a()` App (Phase 2)
+* **Symptom:** All three A2A helper agents failed on startup with `AttributeError: 'Starlette' object has no attribute 'middleware'`, causing `httpx.ConnectError: [Errno 111] Connection refused` during local A2A testing.
+* **Root Cause:** ADK's `to_a2a()` returns a pure `Starlette` ASGI application rather than a `FastAPI` instance; Starlette does not provide the `@app.middleware("http")` decorator.
+* **Fix Applied:** Replaced the FastAPI-style decorator with a pure ASGI `LatencyInjectionMiddleware` class registered via `app.add_middleware(LatencyInjectionMiddleware)` across all three helper agents (also avoiding `BaseHTTPMiddleware` SSE buffering).
+* **Verification:** All three A2A helper servers booted cleanly and served `/.well-known/agent-card.json` and A2A JSON-RPC requests.
+
+### [Issue 4] Vertex AI 404 NOT_FOUND on Retired `gemini-2.5-flash` in `us-central1` (Phase 2)
+* **Symptom:** A2A discovery and MCP handshakes succeeded, but every helper agent returned `404 NOT_FOUND` for `projects/info520-data-comms-agent/locations/us-central1/publishers/google/models/gemini-2.5-flash`.
+* **Root Cause:** Google Cloud retired `gemini-2.5-flash` on October 20, 2026; its replacements (`gemini-3.5-flash-lite` and `gemini-3.8-flash`) are served via the `global` endpoint rather than single-region `us-central1`.
+* **Fix Applied:** Updated `GOOGLE_CLOUD_LOCATION=global` and `GEMINI_MODEL=gemini-3.5-flash-lite` in `.env`, `.env.example`, and all helper agent defaults.
+* **Verification:** Re-ran `scripts/test_a2a_local.py` and verified live tool-grounded responses from all three A2A agents.
