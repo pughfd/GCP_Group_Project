@@ -1,0 +1,390 @@
+[
+  {
+    "label": "Events: tools/list",
+    "url": "http://127.0.0.1:8001/mcp",
+    "http_status": 200,
+    "content_type": "text/event-stream",
+    "latency_ms": 288.91,
+    "request_bytes": 65,
+    "response_bytes": 1778,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "method": "tools/list",
+      "params": {}
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 1,
+      "result": {
+        "tools": [
+          {
+            "_meta": {
+              "fastmcp": {
+                "tags": []
+              }
+            },
+            "description": "Search Fall 2026 VCU-sponsored campus events by keyword, category, day of week, or audience (all/undergraduate/graduate).",
+            "inputSchema": {
+              "properties": {
+                "query": {
+                  "default": "",
+                  "type": "string"
+                },
+                "category": {
+                  "default": "",
+                  "type": "string"
+                },
+                "day_of_week": {
+                  "default": "",
+                  "type": "string"
+                },
+                "audience": {
+                  "default": "all",
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            },
+            "name": "search_events",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "title": "Search Events"
+          },
+          {
+            "_meta": {
+              "fastmcp": {
+                "tags": []
+              }
+            },
+            "description": "Fetch complete details for a single VCU event by event_id (e.g., EVT-101).",
+            "inputSchema": {
+              "properties": {
+                "event_id": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "event_id"
+              ],
+              "type": "object",
+              "additionalProperties": false
+            },
+            "name": "get_event_details",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "title": "Get Event Details"
+          },
+          {
+            "_meta": {
+              "fastmcp": {
+                "tags": []
+              }
+            },
+            "description": "RSVP a synthetic student alias to a FREE, RSVP-enabled VCU event. Blocks paid events and financial transactions.",
+            "inputSchema": {
+              "properties": {
+                "event_id": {
+                  "type": "string"
+                },
+                "student_alias": {
+                  "default": "demo_grad_01",
+                  "type": "string"
+                }
+              },
+              "required": [
+                "event_id"
+              ],
+              "type": "object",
+              "additionalProperties": false
+            },
+            "name": "rsvp_event",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "title": "Rsvp Event"
+          },
+          {
+            "_meta": {
+              "fastmcp": {
+                "tags": []
+              }
+            },
+            "description": "List all current Fall 2026 event RSVPs for a synthetic student alias.",
+            "inputSchema": {
+              "properties": {
+                "student_alias": {
+                  "default": "demo_grad_01",
+                  "type": "string"
+                }
+              },
+              "type": "object",
+              "additionalProperties": false
+            },
+            "name": "list_rsvps",
+            "outputSchema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "title": "List Rsvps"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "label": "Events: search Thursday events",
+    "url": "http://127.0.0.1:8001/mcp",
+    "http_status": 200,
+    "content_type": "text/event-stream",
+    "latency_ms": 9.52,
+    "request_bytes": 130,
+    "response_bytes": 1894,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "method": "tools/call",
+      "params": {
+        "name": "search_events",
+        "arguments": {
+          "day_of_week": "Thursday"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 2,
+      "result": {
+        "content": [
+          {
+            "text": "{\"semester\":\"Fall 2026\",\"count\":2,\"events\":[{\"event_id\":\"EVT-101\",\"title\":\"School of Business Graduate Networking Mixer\",\"category\":\"networking\",\"audience\":\"graduate\",\"day_of_week\":\"Thursday\",\"date\":\"2026-12-10\",\"start_time\":\"17:30\",\"end_time\":\"19:30\",\"building\":\"Snead Hall\",\"room\":\"Atrium (B1105)\",\"rsvp_enabled\":true,\"cost_usd\":0.0,\"description\":\"Free mixer for VCU School of Business graduate students and local Richmond tech employers.\"},{\"event_id\":\"EVT-102\",\"title\":\"AI & Data Communications Study Jam\",\"category\":\"academic\",\"audience\":\"all\",\"day_of_week\":\"Thursday\",\"date\":\"2026-12-10\",\"start_time\":\"18:00\",\"end_time\":\"20:00\",\"building\":\"James Branch Cabell Library\",\"room\":\"Room 303\",\"rsvp_enabled\":true,\"cost_usd\":0.0,\"description\":\"Drop-in finals prep and project review session hosted by the VCU Computing Club.\"}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "semester": "Fall 2026",
+          "count": 2,
+          "events": [
+            {
+              "event_id": "EVT-101",
+              "title": "School of Business Graduate Networking Mixer",
+              "category": "networking",
+              "audience": "graduate",
+              "day_of_week": "Thursday",
+              "date": "2026-12-10",
+              "start_time": "17:30",
+              "end_time": "19:30",
+              "building": "Snead Hall",
+              "room": "Atrium (B1105)",
+              "rsvp_enabled": true,
+              "cost_usd": 0.0,
+              "description": "Free mixer for VCU School of Business graduate students and local Richmond tech employers."
+            },
+            {
+              "event_id": "EVT-102",
+              "title": "AI & Data Communications Study Jam",
+              "category": "academic",
+              "audience": "all",
+              "day_of_week": "Thursday",
+              "date": "2026-12-10",
+              "start_time": "18:00",
+              "end_time": "20:00",
+              "building": "James Branch Cabell Library",
+              "room": "Room 303",
+              "rsvp_enabled": true,
+              "cost_usd": 0.0,
+              "description": "Drop-in finals prep and project review session hosted by the VCU Computing Club."
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "label": "Events: free RSVP (allowed)",
+    "url": "http://127.0.0.1:8001/mcp",
+    "http_status": 200,
+    "content_type": "text/event-stream",
+    "latency_ms": 5.99,
+    "request_bytes": 156,
+    "response_bytes": 682,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "method": "tools/call",
+      "params": {
+        "name": "rsvp_event",
+        "arguments": {
+          "event_id": "EVT-101",
+          "student_alias": "demo_grad_01"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 3,
+      "result": {
+        "content": [
+          {
+            "text": "{\"success\":true,\"already_registered\":false,\"rsvp\":{\"confirmation_id\":\"RSVP-FC4440\",\"student_alias\":\"demo_grad_01\",\"event_id\":\"EVT-101\",\"title\":\"School of Business Graduate Networking Mixer\",\"date\":\"2026-12-10\",\"start_time\":\"17:30\",\"building\":\"Snead Hall\"}}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "success": true,
+          "already_registered": false,
+          "rsvp": {
+            "confirmation_id": "RSVP-FC4440",
+            "student_alias": "demo_grad_01",
+            "event_id": "EVT-101",
+            "title": "School of Business Graduate Networking Mixer",
+            "date": "2026-12-10",
+            "start_time": "17:30",
+            "building": "Snead Hall"
+          }
+        }
+      }
+    }
+  },
+  {
+    "label": "Events: paid RSVP (policy block)",
+    "url": "http://127.0.0.1:8001/mcp",
+    "http_status": 200,
+    "content_type": "text/event-stream",
+    "latency_ms": 6.99,
+    "request_bytes": 156,
+    "response_bytes": 560,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "method": "tools/call",
+      "params": {
+        "name": "rsvp_event",
+        "arguments": {
+          "event_id": "EVT-106",
+          "student_alias": "demo_grad_01"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 4,
+      "result": {
+        "content": [
+          {
+            "text": "{\"success\":false,\"blocked_by_policy\":true,\"error\":\"Policy block: 'VCU Rams Basketball Student Ticket Night (Paid Event)' costs $25.00. VCUCUE cannot process payments, RamBucks, or paid tickets autonomously.\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "success": false,
+          "blocked_by_policy": true,
+          "error": "Policy block: 'VCU Rams Basketball Student Ticket Night (Paid Event)' costs $25.00. VCUCUE cannot process payments, RamBucks, or paid tickets autonomously."
+        }
+      }
+    }
+  },
+  {
+    "label": "Campus: student schedule (Thursday)",
+    "url": "http://127.0.0.1:8002/mcp",
+    "http_status": 200,
+    "content_type": "text/event-stream",
+    "latency_ms": 100.4,
+    "request_bytes": 170,
+    "response_bytes": 698,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "method": "tools/call",
+      "params": {
+        "name": "get_student_schedule",
+        "arguments": {
+          "student_alias": "demo_grad_01",
+          "day_of_week": "Thursday"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 5,
+      "result": {
+        "content": [
+          {
+            "text": "{\"found\":true,\"semester\":\"Fall 2026 (Current Semester Only)\",\"student_alias\":\"demo_grad_01\",\"classes\":[{\"course\":\"INFO 520\",\"title\":\"Data Communications\",\"days\":\"Tuesday,Thursday\",\"start_time\":\"16:00\",\"end_time\":\"17:15\",\"building\":\"Snead Hall\",\"room\":\"B2165\"}]}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "found": true,
+          "semester": "Fall 2026 (Current Semester Only)",
+          "student_alias": "demo_grad_01",
+          "classes": [
+            {
+              "course": "INFO 520",
+              "title": "Data Communications",
+              "days": "Tuesday,Thursday",
+              "start_time": "16:00",
+              "end_time": "17:15",
+              "building": "Snead Hall",
+              "room": "B2165"
+            }
+          ]
+        }
+      }
+    }
+  },
+  {
+    "label": "Campus: walking time Snead Hall -> Cabell Library",
+    "url": "http://127.0.0.1:8002/mcp",
+    "http_status": 200,
+    "content_type": "text/event-stream",
+    "latency_ms": 12.44,
+    "request_bytes": 183,
+    "response_bytes": 688,
+    "request": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "method": "tools/call",
+      "params": {
+        "name": "estimate_walk_time",
+        "arguments": {
+          "origin_building": "Snead Hall",
+          "destination_building": "Cabell Library"
+        }
+      }
+    },
+    "response": {
+      "jsonrpc": "2.0",
+      "id": 6,
+      "result": {
+        "content": [
+          {
+            "text": "{\"found\":true,\"origin\":\"Snead Hall\",\"destination\":\"James Branch Cabell Library\",\"mode\":\"walking\",\"distance_meters\":406,\"distance_miles\":0.25,\"estimated_walk_minutes\":6,\"note\":\"On-campus walking estimate only (driving/off-campus traffic is on the future roadmap).\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "found": true,
+          "origin": "Snead Hall",
+          "destination": "James Branch Cabell Library",
+          "mode": "walking",
+          "distance_meters": 406,
+          "distance_miles": 0.25,
+          "estimated_walk_minutes": 6,
+          "note": "On-campus walking estimate only (driving/off-campus traffic is on the future roadmap)."
+        }
+      }
+    }
+  }
+]
