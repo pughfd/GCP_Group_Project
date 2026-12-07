@@ -47,3 +47,25 @@ Deployment & Infrastructure Specific Troubleshooting Log — November 20, 2026
 
 
 
+
+---
+
+## Capstone Implementation Log (VCUCUE Multi-Agent System)
+
+### [Issue 0] GCP Project IAM Permissions (Pre-Phase 0)
+* **Symptom:** `maintenance.googleapis.com/resourceMaintenances.list` permission error upon joining the teammate-created GCP project (`info520-data-comms-agent`).
+* **Root Cause:** Initial member role lacked sufficient privileges to enable APIs, manage service accounts, and deploy Cloud Run services.
+* **Fix Applied:** Upgraded developer account role to `Owner` under IAM & Admin > IAM (deployed agents will still use strict least-privilege Service Accounts).
+* **Verification:** Full project access confirmed in GCP Console.
+
+### [Issue 1] Missing `gcloud` CLI in WSL2 Environment (Phase 0)
+* **Symptom:** Running `gcloud --version` returned `Command 'gcloud' not found`, with Ubuntu suggesting `snap install`.
+* **Root Cause:** Fresh WSL Ubuntu environment lacked the Google Cloud SDK; using `snap` inside WSL can introduce confinement and credential-path issues.
+* **Fix Applied:** Added Google's official signed `apt` repository (`/etc/apt/sources.list.d/google-cloud-sdk.list`) and installed `google-cloud-cli` natively via `apt-get`.
+* **Verification:** `gcloud --version` confirmed Google Cloud SDK `594.0.1` installed cleanly.
+
+### [Issue 2] `gcloud` OAuth Browser Launch Failure in WSL2 (Phase 0)
+* **Symptom:** Both `gcloud auth login` and `gcloud auth application-default login` failed with `gio: ... Operation not supported` and `(missing_code) Missing code parameter in response`.
+* **Root Cause:** WSL2 lacks a default Linux GUI browser handler for `gio` to open the local OAuth callback URL automatically.
+* **Fix Applied:** Re-ran both authentication commands with the `--no-launch-browser` flag and completed the OAuth verification code flow via the Windows host browser.
+* **Verification:** Authenticated as `pughfd@vcu.edu`, set active project to `info520-data-comms-agent`, and configured Application Default Credentials.
