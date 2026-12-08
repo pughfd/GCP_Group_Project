@@ -16,6 +16,20 @@
       --teal: #38c9b9;
       --danger: #ff6b6b;
       --line: #2a3444;
+      --btn-gold: #ffb300;
+    }
+    :root[data-theme="light"] {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --surface-2: #eef1f5;
+      --ink: #17202b;
+      --muted: #566272;
+      --gold: #9a6700;
+      --gold-soft: rgba(255, 179, 0, 0.18);
+      --teal: #0b6e6e;
+      --danger: #c62828;
+      --line: #d5dbe3;
+      --btn-gold: #ffb300;
     }
     * { box-sizing: border-box; }
     body {
@@ -41,7 +55,7 @@
     .brand h1 span { color: var(--gold); }
     .brand p { margin: 2px 0 0; font-size: 12.5px; color: var(--muted); }
     .controls { display: flex; align-items: center; gap: 10px; font-size: 13px; }
-    select {
+    select, .theme-btn {
       background: var(--surface-2);
       color: var(--ink);
       border: 1px solid var(--line);
@@ -49,6 +63,8 @@
       padding: 6px 10px;
       font-size: 13px;
     }
+    .theme-btn { cursor: pointer; font-weight: 600; }
+    .theme-btn:hover { border-color: var(--gold); color: var(--gold); }
     .chips {
       display: flex;
       gap: 8px;
@@ -68,7 +84,7 @@
       cursor: pointer;
     }
     .chip:hover { border-color: var(--gold); color: var(--gold); }
-    .chip.safety { border-color: rgba(255, 107, 107, 0.45); color: #ff9c9c; }
+    .chip.safety { border-color: var(--danger); color: var(--danger); }
     #chat {
       flex: 1;
       overflow-y: auto;
@@ -141,7 +157,7 @@
       font-size: 15px;
     }
     button[type="submit"] {
-      background: var(--gold);
+      background: var(--btn-gold);
       color: #111;
       font-weight: 700;
       border: 0;
@@ -164,6 +180,7 @@
         <option value="demo_grad_01">demo_grad_01 (MSIS Grad)</option>
         <option value="demo_undergrad_01">demo_undergrad_01 (Undergrad)</option>
       </select>
+      <button id="themeToggle" type="button" class="theme-btn" aria-label="Toggle light or dark mode">☀️ Light</button>
     </div>
   </header>
 
@@ -192,6 +209,18 @@
     const input = document.getElementById("input");
     const sendBtn = document.getElementById("sendBtn");
     const aliasSel = document.getElementById("alias");
+    const themeToggle = document.getElementById("themeToggle");
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      themeToggle.textContent = theme === "light" ? "🌙 Dark" : "☀️ Light";
+      localStorage.setItem("vcucue-theme", theme);
+    }
+    applyTheme(localStorage.getItem("vcucue-theme") || "dark");
+    themeToggle.addEventListener("click", () => {
+      const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+      applyTheme(next);
+    });
     const sessionId = "web-" + Math.random().toString(36).slice(2, 10);
 
     document.querySelectorAll(".chip").forEach(btn => {
