@@ -1,20 +1,15 @@
 TEMPLATE
 MARK EACH: ✅ Resolved / ⏳ Open
-### [Short Name of Issue] ⏳ Open
+### [Short Name of Issue] ⏳ Open / ✅ Resolved 
 - **Date/Time:**
 - **Component:** (Cloud Run / Load Balancer / Secret Manager / Artifact Registry etc)
 - **Error Log / Output:**
 - **Fix / Solution:**
 - **Owner:** (if remains open)
 
-### [Short Name of Issue] ⏳ Open
-- **Date/Time:**
-- **GCP Component:** (Cloud Run / Load Balancer / Secret Manager / Artifact Registry)
-- **Error Log / Output:**
-- **Fix / Solution:**
-- **Owner:**
 
-MARK EACH: ✅ Resolved/ ⏳ Open
+
+Reminder: MARK EACH: ✅ Resolved/ ⏳ Open
 
 ## Capstone Implementation Log (VCUCUE Multi-Agent System)
 
